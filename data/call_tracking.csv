@@ -1,0 +1,5 @@
+call_id,phone,duration_sec,called_at,campaign
+1,(555) 010-0101,240,2026-11-16,search-ad
+2,555-010-0104,15,2026-11-17,search-ad
+3,+1 555 010 0105,420,2026-11-18,email-promo
+4,555-010-0199,60,2026-11-19,billboard

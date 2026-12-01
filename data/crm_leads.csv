@@ -1,0 +1,7 @@
+crm_id,full_name,email,phone,consent,status,created_at
+1,Alex Sample,alex@example.invalid,(555) 010-0101,1,open,2026-11-01
+2,Alex Sample, ALEX@example.invalid ,555.010.0101,1,open,2026-11-03
+3,Sam Example,sam@example.invalid,555-010-0102,0,open,2026-11-02
+4,Lee Demo,lee@example.invalid,+1 555 010 0103,1,sold,2026-10-20
+5,Jo Placeholder,,555-010-0104,1,open,2026-11-05
+6,Kim Testcase,kim@example.invalid,5550100105,1,open,2026-11-06

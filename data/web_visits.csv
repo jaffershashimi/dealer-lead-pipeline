@@ -1,0 +1,7 @@
+visit_id,email,phone,page,visited_at,form_submitted
+1,alex@example.invalid,,vehicle-detail,2026-11-10,1
+2,Alex@Example.invalid,,pricing,2026-11-11,0
+3,jo@example.invalid,555-010-0104,vehicle-detail,2026-11-12,0
+4,kim@example.invalid,,schedule-test-drive,2026-11-13,1
+5,pat@example.invalid,,home,2026-11-14,0
+6,sam@example.invalid,,pricing,2026-11-15,0

@@ -19,5 +19,8 @@ Fake data (3 sheets) -> n8n workflow (read, check, load) -> Postgres tables and 
 - [ ] Problem log kept as I go
 
 ## Repo layout
-- sql/ : practice queries
+- data/ : synthetic CSVs for the three sources
+- sql/ : practice queries, schema, cleaning views, matching and hot-lead queries
+- docs/field-mapping.md : how each source field maps to the clean views
+- docs/n8n-workflow.md and docs/zapier-alert.md : planned workflow and alert (not built yet)
 - docs/problem-log.md : what broke and how I fixed it
