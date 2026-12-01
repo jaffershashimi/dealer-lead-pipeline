@@ -13,7 +13,7 @@ Fake data (3 sheets) -> n8n workflow (read, check, load) -> Postgres tables and 
 ## Progress
 - [x] API and JSON basics
 - [x] SQL basics (GROUP BY, duplicates, JOIN, consent filter)
-- [ ] n8n workflow
+- [x] n8n workflow, first version (consent and email check on a test lead). Reading the CSVs and loading rows are still to come
 - [ ] Zapier alert
 - [ ] Field mapping document
 - [ ] Problem log kept as I go
@@ -25,5 +25,7 @@ Fake data (3 sheets) -> n8n workflow (read, check, load) -> Postgres tables and 
 - data/ : synthetic CSVs for the three sources
 - sql/ : practice queries, schema, cleaning views, matching and hot-lead queries
 - docs/field-mapping.md : how each source field maps to the clean views
-- docs/n8n-workflow.md and docs/zapier-alert.md : planned workflow and alert (not built yet)
+- workflows/ : exported n8n workflow (importable JSON)
+- docs/n8n-workflow.md : what is built and what is still planned
+- docs/zapier-alert.md : planned alert (not built yet)
 - docs/problem-log.md : what broke and how I fixed it

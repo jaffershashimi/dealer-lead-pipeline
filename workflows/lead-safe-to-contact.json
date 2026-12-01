@@ -1,0 +1,124 @@
+{
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7aab342c-502c-4049-942e-20cbdae9a989",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "599ad951-621b-4370-bcf9-666abb16f6d8",
+              "name": "full_name",
+              "value": "Alex Sample",
+              "type": "string"
+            },
+            {
+              "id": "0bdf3b1b-4552-4e0c-acc3-291c5369a620",
+              "name": "consent",
+              "value": 1,
+              "type": "number"
+            },
+            {
+              "id": "40637f87-9c9f-4725-8001-b86c9eb3e387",
+              "name": "email",
+              "value": "alex@example.invalid",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "21e14c55-8430-4f12-ac72-35e707278d14",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "a47b5b04-a125-4cd1-805a-634ab5c46700",
+              "leftValue": "={{ $json.consent }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "916924f6-3ae1-4748-bd30-b60b4c64e5b1",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "ea49f4c2-d108-40be-83b7-440e90675874",
+      "name": "If"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "pinData": {},
+  "name": "Lead Safe-to-Contact Check"
+}
