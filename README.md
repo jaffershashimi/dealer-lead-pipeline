@@ -1,0 +1,23 @@
+# Dealer Lead Pipeline
+
+A practice project that mirrors a dealership data integration: pull customer data from separate systems, clean it, match the same person across systems, query it with SQL, and alert a salesperson.
+
+Status: in progress, started Nov 30, 2026. Built hands-on with AI guidance (Claude). All data is synthetic. No real customer data, credentials, or employer material is used anywhere in this repo.
+
+## Goal
+Three fake sources (CRM leads, website visits, call tracking) with duplicate records, mixed phone formats, and missing emails. Clean them, match people across sources, filter by consent, and flag hot leads for a salesperson.
+
+## Planned flow
+Fake data (3 sheets) -> n8n workflow (read, check, load) -> Postgres tables and cleaning views -> SQL questions -> n8n writes hot leads -> Zapier email alert
+
+## Progress
+- [ ] API and JSON basics
+- [ ] SQL basics (GROUP BY, duplicates, JOIN, consent filter)
+- [ ] n8n workflow
+- [ ] Zapier alert
+- [ ] Field mapping document
+- [ ] Problem log kept as I go
+
+## Repo layout
+- sql/ : practice queries
+- docs/problem-log.md : what broke and how I fixed it
