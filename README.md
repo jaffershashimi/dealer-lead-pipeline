@@ -11,7 +11,7 @@ Three fake sources (CRM leads, website visits, call tracking) with duplicate rec
 Fake data (3 sheets) -> n8n workflow (read, check, load) -> Postgres tables and cleaning views -> SQL questions -> n8n writes hot leads -> Zapier email alert
 
 ## Progress
-- [ ] API and JSON basics
+- [x] API and JSON basics
 - [ ] SQL basics (GROUP BY, duplicates, JOIN, consent filter)
 - [ ] n8n workflow
 - [ ] Zapier alert
