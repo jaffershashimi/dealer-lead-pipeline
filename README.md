@@ -12,7 +12,7 @@ Fake data (3 sheets) -> n8n workflow (read, check, load) -> Postgres tables and 
 
 ## Progress
 - [x] API and JSON basics
-- [ ] SQL basics (GROUP BY, duplicates, JOIN, consent filter)
+- [x] SQL basics (GROUP BY, duplicates, JOIN, consent filter)
 - [ ] n8n workflow
 - [ ] Zapier alert
 - [ ] Field mapping document
