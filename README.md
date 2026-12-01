@@ -11,8 +11,6 @@ Three fake sources (CRM leads, website visits, call tracking) with duplicate rec
 Fake data (3 sheets) -> n8n workflow (read, check, load) -> Postgres tables and cleaning views -> SQL questions -> n8n writes hot leads -> Zapier email alert
 
 ## Progress
-Meter: 0% (see docs/progress.md). Due Dec 1, 2026, night.
-
 - [ ] API and JSON basics
 - [ ] SQL basics (GROUP BY, duplicates, JOIN, consent filter)
 - [ ] n8n workflow
@@ -20,11 +18,12 @@ Meter: 0% (see docs/progress.md). Due Dec 1, 2026, night.
 - [ ] Field mapping document
 - [ ] Problem log kept as I go
 
+## About the SQL
+`sql/01_basics.sql` is the beginner practice set. The SQL in `02_schema.sql` through `04_match_and_hot_leads.sql` was drafted with Claude. I am working through it step by step and have not yet run it end to end.
+
 ## Repo layout
 - data/ : synthetic CSVs for the three sources
 - sql/ : practice queries, schema, cleaning views, matching and hot-lead queries
 - docs/field-mapping.md : how each source field maps to the clean views
 - docs/n8n-workflow.md and docs/zapier-alert.md : planned workflow and alert (not built yet)
 - docs/problem-log.md : what broke and how I fixed it
-- docs/progress.md : weighted progress meter
-- docs/claude-chat-prompts.md : prompts to use in Claude chat for each milestone
