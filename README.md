@@ -10,6 +10,19 @@ Three fake sources (CRM leads, website visits, call tracking) with duplicate rec
 ## Planned flow
 Fake data (3 sheets) -> n8n workflow (read, check, load) -> Postgres tables and cleaning views -> SQL questions -> n8n writes hot leads -> Zapier email alert
 
+## Diagrams
+What is built and what is planned:
+
+![Pipeline overview](images/1-pipeline-overview.svg)
+
+The n8n decision workflow and its three test leads:
+
+![n8n workflow](images/2-n8n-workflow.svg)
+
+The Zapier alert:
+
+![Zapier alert](images/3-zapier-alert.svg)
+
 ## Progress
 - [x] API and JSON basics
 - [x] SQL basics (GROUP BY, duplicates, JOIN, consent filter)
@@ -25,6 +38,7 @@ Fake data (3 sheets) -> n8n workflow (read, check, load) -> Postgres tables and 
 - data/ : synthetic CSVs for the three sources
 - sql/ : practice queries, schema, cleaning views, matching and hot-lead queries
 - docs/field-mapping.md : how each source field maps to the clean views
+- images/ : diagrams of what is built
 - workflows/ : exported n8n workflow (importable JSON)
 - docs/n8n-workflow.md : what is built and what is still planned
 - docs/zapier-alert.md : the Zap that is built, how it was tested, and what is still planned
