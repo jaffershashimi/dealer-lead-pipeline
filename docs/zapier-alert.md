@@ -1,27 +1,24 @@
-# Zapier Alert Plan
+# Zapier Alert
 
-Status: planned, not built yet. Nothing here has been run in Zapier.
+Status: first version built and tested (Dec 1, 2026). Connecting it to n8n is still planned.
 
-## Zap
-1. **Trigger**: Webhooks by Zapier, "Catch Hook". Zapier gives a unique URL. Keep that URL private and out of this repo.
-2. **Action**: Email by Zapier, "Send Outbound Email" to the salesperson.
+## Built: Hot Lead Email Alert (practice)
+1. **Trigger**: Google Sheets, "New Spreadsheet Row" on a sheet named `hot_leads`. It fires once per new row. Existing rows do not fire again.
+2. **Action**: Gmail, "Send Email" to my own address. The subject and body use fields from the trigger (first name, last name, phone, vehicle interest, web visits, calls).
 
-## Payload n8n sends
-```json
-{
-  "crm_id": 1,
-  "full_name": "Alex Sample",
-  "email": "alex@example.invalid",
-  "phone": "5550100101",
-  "web_visits": 2,
-  "submitted_form": 1,
-  "longest_call_sec": 240
-}
-```
+Why a two-step Zap on Google Sheets: the Zapier free plan allows a trigger plus one action, and webhook steps are a premium feature on that plan. Sheets and Gmail are standard apps.
 
-## Email template
-Subject: `Hot lead: {{full_name}}`
-Body: `{{full_name}} has {{web_visits}} web visits, form submitted: {{submitted_form}}, longest call: {{longest_call_sec}} seconds. Contact: {{email}} / {{phone}}.`
+Sheet columns: `first_name, last_name, phone, vehicle_interest, web_visits, calls`. Row 1 holds the column names, which Zapier uses as field names.
 
-## Test plan
-Use the synthetic payload above and send to a test inbox, never a real salesperson, until the flow is checked.
+## Tested
+- Added a fake lead row (Kim Testcase). One email arrived in about two minutes.
+- Zap run history showed one run, for Kim only. The earlier Alex emails were from the Test step during setup, not from a live run.
+- Fixed the subject line spacing so the name reads "Alex Sample", not "AlexSample".
+
+## Not built yet
+- n8n writing hot leads into the sheet automatically. Today the rows are added by hand.
+- A webhook trigger, which would need a paid Zapier plan.
+
+## Rules
+- Fake data only. Alerts go to my own inbox, never to a real salesperson.
+- No private links or keys in this repo.
